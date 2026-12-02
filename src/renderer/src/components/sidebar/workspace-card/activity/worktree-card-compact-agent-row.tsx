@@ -29,6 +29,7 @@ import { getCompactAgentLineOrder } from './worktree-card-compact-agent-line-ord
 import type { ProgramStatusPresentation } from '../../../../../../shared/program-status/presentation'
 import { resolveRowProgramStatus } from '@/lib/program-status/agent-row-presentation'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { useAppStore } from '@/store/index'
 
 function getCompactAgentPrimary(
   agent: DashboardAgentRowData,
@@ -135,6 +136,7 @@ export const CompactAgentRow = React.memo(function CompactAgentRow({
   isUnvisited = false
 }: CompactAgentRowProps) {
   const t = useTranslate()
+  const titleOnly = useAppStore((state) => state.settings?.sessionListTitleOnly === true)
   const view = useClaudeAgentRowView(agent)
   const highlighted = view ? view.current && view.focused : isFocusedPane
   const hasChildDisclosure =
@@ -165,13 +167,15 @@ export const CompactAgentRow = React.memo(function CompactAgentRow({
   const stableMessage =
     turnHoldable && !currentMessage && held?.turn === turn ? held.message : undefined
   const secondary = getCompactAgentSecondary(agent, now, stableMessage, presentation, t)
-  const { leadingText, trailingText } = getCompactAgentLineOrder(agent, primary, secondary, t)
+  const lineOrder = getCompactAgentLineOrder(agent, primary, secondary, t)
+  const leadingText = titleOnly ? primary : lineOrder.leadingText
+  const trailingText = titleOnly ? '' : lineOrder.trailingText
   const shownText = (text: string): string =>
     forkNamed && text === primary ? forkMarkedNameText(t, text) : text
   const shownNode = (text: string): React.ReactNode =>
     forkNamed && text === primary ? <ForkMarkedName name={text} /> : text
   const rowTitle = `${shownText(leadingText)}${trailingText ? ` - ${shownText(trailingText)}` : ''}`
-  const model = agent.entry.model?.trim() ?? ''
+  const model = titleOnly ? '' : (agent.entry.model?.trim() ?? '')
   const shortTime = getCompactAgentTime(agent, now)
   const cacheTimer = usePromptCacheCountdownForPane(agent.paneKey, cacheTimerActive)
 
