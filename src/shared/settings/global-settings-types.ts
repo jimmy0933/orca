@@ -498,4 +498,6 @@ export type GlobalSettings = GlobalSettingsBase & {
   voiceDictationModeDefaultedToAuto?: boolean
   /** Transcript full-text search consent + retention. Absent means off; nothing indexes until the user opts in. */
   aiVaultSearch?: AiVaultSearchSettings
+  /** Agent session history list shows only titles, hiding the message preview. Absent means off. */
+  sessionListTitleOnly?: boolean
 }

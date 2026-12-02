@@ -1,5 +1,6 @@
 import { useAppStore } from '@/store'
 import { SharedLinksSettingsPane } from '../bots/SharedLinksSettingsPane'
+import { CustomSettingsPane } from '../custom/CustomSettingsPane'
 import { SessionHistorySettingsPane } from '../session-history/SessionHistorySettingsPane'
 import { ArtifactsSettingsPane } from '../artifacts/ArtifactsSettingsPane'
 import { AutomationsSettingsPane } from '../automations/AutomationsSettingsPane'
@@ -270,6 +271,28 @@ export function renderSessionHistorySettingsSection(
     >
       {view.isSectionMounted('session-history') ? (
         <SessionHistorySettingsPane
+          settings={model.settings}
+          updateSettings={model.updateSettingsOrThrow}
+        />
+      ) : null}
+    </SettingsSection>
+  )
+}
+
+export function renderCustomSettingsSection(
+  context: SettingsRenderContext,
+  t: Translate = translate
+): React.JSX.Element {
+  const { model, navigation, view } = context
+  return (
+    <SettingsSection
+      id="custom"
+      title={t('settings.custom.title', 'Custom')}
+      description={t('settings.custom.description', 'Personal tweaks to how Orca looks.')}
+      searchEntries={navigation.getSectionSearchEntries('custom')}
+    >
+      {view.isSectionMounted('custom') ? (
+        <CustomSettingsPane
           settings={model.settings}
           updateSettings={model.updateSettingsOrThrow}
         />

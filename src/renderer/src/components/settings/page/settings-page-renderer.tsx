@@ -19,6 +19,7 @@ import {
 import {
   renderArtifactsSettingsSection,
   renderSessionHistorySettingsSection,
+  renderCustomSettingsSection,
   renderAutomationsSettingsSection,
   renderGeneralSettingsSection,
   renderIntegrationsSettingsSection,
@@ -193,6 +194,7 @@ export function renderSettingsPage(
                   {renderShareSkillsSettingsSection(context, t)}
                   {renderSharedLinksSettingsSection(context, t)}
                   {renderSessionHistorySettingsSection(context, t)}
+                  {renderCustomSettingsSection(context, t)}
                   {renderGitSettingsSection(context, t)}
                   {renderTasksSettingsSection(context, t)}
                   {renderTerminalSettingsSection(context, t)}

@@ -20,6 +20,7 @@ import {
   GitBranch,
   Globe,
   Link,
+  SlidersHorizontal,
   ListChecks,
   PanelsTopLeft,
   Play,
@@ -107,6 +108,22 @@ export function buildWorkflowSettingsSections(
           description: t(
             'sessionHistory.settings.searchDescription',
             'Turn on session search for this computer and paired servers, or clear search data.'
+          )
+        }
+      ],
+      group: 'workflows'
+    },
+    {
+      id: 'custom',
+      title: t('settings.custom.title', 'Custom'),
+      description: t('settings.custom.description', 'Personal tweaks to how Orca looks.'),
+      icon: SlidersHorizontal,
+      searchEntries: [
+        {
+          title: t('settings.custom.sessionListTitleOnly', 'Session list: titles only'),
+          description: t(
+            'settings.custom.sessionListTitleOnlyDescription',
+            'Hide the message preview under each session in Agent Session History.'
           )
         }
       ],
